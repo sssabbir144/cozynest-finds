@@ -1,7 +1,7 @@
 // CozyNest Finds — PWA install system
 // Inside the installed app (APK shell adds .ssapp, PWA is standalone) the
 // Install button is pointless — hide it.
-if (window.matchMedia('(display-mode: standalone)').matches) {
+if (window.matchMedia('(display-mode: standalone)').matches || /; wv\)/.test(navigator.userAgent)) {
   document.documentElement.classList.add('ssapp');
 }
 if ('serviceWorker' in navigator) {
