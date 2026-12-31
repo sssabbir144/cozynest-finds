@@ -77,3 +77,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
   .card-img img{height:260px}
   .hero{padding:60px 4vw 48px}
 }
+.install-btn{background:var(--accent);color:var(--accent-ink);border:0;font:inherit;font-weight:700;font-size:14px;
+  padding:8px 18px;border-radius:999px;cursor:pointer;transition:transform .2s var(--ease-spring)}
+.install-btn:hover{transform:translateY(-1px)}
