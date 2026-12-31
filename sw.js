@@ -1,4 +1,4 @@
-const CACHE = 'cozynest-v1';
+const CACHE = 'cozynest-v2';
 const CORE = ['./', './index.html', './style.css', './manifest.json',
   './kitchen-gadgets.html', './cozy-home-decor.html', './home-organization.html',
   './seasonal-gifting.html', './about.html', './privacy-policy.html', './affiliate-disclosure.html',
