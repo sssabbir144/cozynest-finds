@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sssabbir144.github.io/cozynest-finds/sitemap.xml
