@@ -82,3 +82,23 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .install-btn:hover{transform:translateY(-1px)}
 html.ssapp .install-btn{display:none}
 @media (display-mode: standalone){.install-btn{display:none}}
+
+/* App safe area: logo/title clear of the phone clock (owner order 2027-01-01) */
+html.ssapp .site-head{padding-top:44px}
+.site-head{padding-top:calc(8px + env(safe-area-inset-top))}
+/* Sales page — Ss Pro style cards */
+.sales-wrap{max-width:56rem;padding-bottom:64px}
+.sales-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:18px}
+.sales-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center}
+.sales-card span{font-size:44px;font-weight:800;color:var(--accent)}
+.sales-card p{color:var(--muted);font-weight:600}
+.goal-bar{height:14px;background:var(--panel-2);border-radius:999px;overflow:hidden}
+.goal-bar div{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .6s}
+.sales-updated{color:var(--meta-grey);text-align:center;margin:12px 0 30px;font-size:14px}
+.sales-h2{text-align:center;margin-bottom:16px}
+.pin-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.pin-row p{color:var(--muted);font-size:14.5px}
+.pin-row span{color:var(--accent);font-weight:800;white-space:nowrap}
+.sales-empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 20px;text-align:center;color:var(--muted);font-size:16.5px}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales — CozyNest Finds</title>
+<meta name="description" content="CozyNest Finds is a small, lovingly curated home and kitchen finds project. Meet the nest.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sssabbir144.github.io/cozynest-finds/about.html">
+<meta name="p:domain_verify" content="d1a526b1483c962dbbd01cba16f6a9b3"/>
+<!-- Google Search Console: add verification meta here when connecting -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CozyNest Finds">
+<meta property="og:title" content="About CozyNest Finds">
+<meta property="og:description" content="CozyNest Finds is a small, lovingly curated home and kitchen finds project. Meet the nest.">
+<meta property="og:url" content="https://sssabbir144.github.io/cozynest-finds/about.html">
+<meta property="og:image" content="https://sssabbir144.github.io/cozynest-finds/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101010">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20270101-1">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="install.js?v=20261231-2" defer></script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="index.html"><img src="assets/logo.webp" alt="CozyNest Finds logo" width="44" height="44"><span>CozyNest <em>Finds</em></span></a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="kitchen-gadgets.html">Kitchen</a>
+    <a href="cozy-home-decor.html">Decor</a>
+    <a href="home-organization.html">Organization</a>
+    <a href="seasonal-gifting.html">Seasonal</a>
+    <a href="about.html">About</a>
+    <a href="sales.html">Sales</a>
+    <button class="install-btn" type="button">Install App</button>
+  </nav>
+</header>
+<main>
+<section class="page-hero"><p class="eyebrow">CozyNest Finds</p><h1>Sales</h1>
+<p class="hero-sub">Which Pin sold, and how many sales so far.</p></section>
+<section class="section sales-wrap">
+  <div class="sales-cards">
+    <div class="sales-card"><span id="totalSales">–</span><p>Total sales</p></div>
+    <div class="sales-card"><span id="qualifying">–</span><p>Qualifying sales</p></div>
+    <div class="sales-card"><span id="goal">–</span><p>Goal by 30 Apr 2027</p></div>
+  </div>
+  <div class="goal-bar"><div id="goalFill"></div></div>
+  <p class="sales-updated" id="updated"></p>
+  <h2 class="sales-h2">Sales by Pin</h2>
+  <div id="pinList"></div>
+</section>
+</main>
+<script>
+fetch('sales-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  document.getElementById('totalSales').textContent=d.totalSales;
+  document.getElementById('qualifying').textContent=d.qualifyingSales;
+  document.getElementById('goal').textContent=d.qualifyingGoal;
+  document.getElementById('goalFill').style.width=Math.min(100,d.qualifyingSales/d.qualifyingGoal*100)+'%';
+  document.getElementById('updated').textContent='Last updated: '+d.updated;
+  var list=document.getElementById('pinList');
+  if(!d.pins||!d.pins.length){list.innerHTML='<div class="sales-empty">No sales yet — the first one is on its way, InshaAllah.</div>';return;}
+  list.innerHTML=d.pins.map(function(p){return '<div class="pin-row"><div><strong>'+p.pin+'</strong><p>'+p.product+'</p></div><span>'+p.sales+' sale'+(p.sales==1?'':'s')+'</span></div>';}).join('');
+}).catch(function(){document.getElementById('pinList').innerHTML='<div class="sales-empty">Sales data could not load. Check your connection.</div>';});
+</script>
+
+<footer class="site-foot">
+  <p class="foot-brand">CozyNest Finds</p>
+  <p class="foot-tag">Cozy home &amp; kitchen finds, chosen with care.</p>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="index.html">Home</a> · <a href="about.html">About</a>
+    <a href="sales.html">Sales</a>
+    <button class="install-btn" type="button">Install App</button> · <a href="affiliate-disclosure.html">Affiliate Disclosure</a> · <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+  <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="copy">© 2026 CozyNest Finds · @nestandcozyfinds on Pinterest</p>
+</footer>
+</body>
+</html>
