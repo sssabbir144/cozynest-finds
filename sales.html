@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sales — CozyNest Finds</title>
+<title>Sales — CozyNest Finds</title><!-- About CozyNest Finds</title>
 <meta name="description" content="CozyNest Finds is a small, lovingly curated home and kitchen finds project. Meet the nest.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sssabbir144.github.io/cozynest-finds/about.html">
@@ -42,32 +42,50 @@
 </header>
 <main>
 <section class="page-hero"><p class="eyebrow">CozyNest Finds</p><h1>Sales</h1>
-<p class="hero-sub">Which Pin sold, and how many sales so far.</p></section>
+<p class="hero-sub">Which Pin gets views and clicks, and which one sold.</p></section>
 <section class="section sales-wrap">
   <div class="sales-cards">
     <div class="sales-card"><span id="totalSales">–</span><p>Total sales</p></div>
     <div class="sales-card"><span id="qualifying">–</span><p>Qualifying sales</p></div>
     <div class="sales-card"><span id="goal">–</span><p>Goal by 30 Apr 2027</p></div>
+    <div class="sales-card"><span id="totalViews">–</span><p>Total Pin views</p></div>
+    <div class="sales-card"><span id="totalClicks">–</span><p>Total Pin clicks</p></div>
   </div>
   <div class="goal-bar"><div id="goalFill"></div></div>
   <p class="sales-updated" id="updated"></p>
-  <h2 class="sales-h2">Sales by Pin</h2>
+  <p class="sales-insight" id="insight"></p>
+  <h2 class="sales-h2">Views, clicks &amp; sales by Pin</h2>
   <div id="pinList"></div>
 </section>
 </main>
 <script>
-fetch('sales-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+fetch('sales-data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+  var pins=(d.pins||[]).slice();
+  function num(v){return (v===null||v===undefined)?null:v;}
+  function show(v){return num(v)===null?'—':Number(v).toLocaleString();}
   document.getElementById('totalSales').textContent=d.totalSales;
   document.getElementById('qualifying').textContent=d.qualifyingSales;
   document.getElementById('goal').textContent=d.qualifyingGoal;
+  var tv=0,tc=0,hasData=false;
+  pins.forEach(function(p){if(num(p.views)!==null){tv+=p.views;hasData=true;}if(num(p.clicks)!==null){tc+=p.clicks;hasData=true;}});
+  document.getElementById('totalViews').textContent=hasData?tv.toLocaleString():'—';
+  document.getElementById('totalClicks').textContent=hasData?tc.toLocaleString():'—';
   document.getElementById('goalFill').style.width=Math.min(100,d.qualifyingSales/d.qualifyingGoal*100)+'%';
-  document.getElementById('updated').textContent='Last updated: '+d.updated;
+  document.getElementById('updated').textContent='Last updated: '+d.updated+(hasData?'':' · Views/clicks data is on its way — updated every morning.');
+  pins.sort(function(a,b){return ((b.sales||0)-(a.sales||0))||((num(b.clicks)||0)-(num(a.clicks)||0))||((num(b.views)||0)-(num(a.views)||0));});
+  var ins=document.getElementById('insight');
+  if(hasData&&pins.length){var best=pins[0];
+    ins.textContent='Best Pin so far: '+best.pin+' — '+best.product+' ('+show(best.views)+' views, '+show(best.clicks)+' clicks, '+(best.sales||0)+' sales). Make more Pins like this one.';
+  }else{ins.textContent='Analysis will appear here once views and clicks come in — then we will know which kind of Pin to make more of, InshaAllah.';}
   var list=document.getElementById('pinList');
-  if(!d.pins||!d.pins.length){list.innerHTML='<div class="sales-empty">No sales yet — the first one is on its way, InshaAllah.</div>';return;}
-  list.innerHTML=d.pins.map(function(p){return '<div class="pin-row"><div><strong>'+p.pin+'</strong><p>'+p.product+'</p></div><span>'+p.sales+' sale'+(p.sales==1?'':'s')+'</span></div>';}).join('');
+  if(!pins.length){list.innerHTML='<div class="sales-empty">No Pins yet.</div>';return;}
+  list.innerHTML=pins.map(function(p){
+    return '<div class="pin-row"><div><strong>'+p.pin+'</strong><p>'+p.product+(p.status?' · '+p.status:'')+'</p></div>'
+    +'<div class="pin-stats"><span>'+show(p.views)+'<small>views</small></span><span>'+show(p.clicks)+'<small>clicks</small></span>'
+    +(num(p.amazonClicks)!==null?'<span>'+show(p.amazonClicks)+'<small>Amazon clicks</small></span>':'')
+    +'<span>'+(p.sales||0)+'<small>sales</small></span></div></div>';}).join('');
 }).catch(function(){document.getElementById('pinList').innerHTML='<div class="sales-empty">Sales data could not load. Check your connection.</div>';});
 </script>
-
 <footer class="site-foot">
   <p class="foot-brand">CozyNest Finds</p>
   <p class="foot-tag">Cozy home &amp; kitchen finds, chosen with care.</p>

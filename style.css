@@ -102,3 +102,8 @@ html.ssapp .site-head{padding-top:44px}
 .pin-row span{color:var(--accent);font-weight:800;white-space:nowrap}
 .sales-empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
   padding:34px 20px;text-align:center;color:var(--muted);font-size:16.5px}
+.sales-insight{background:var(--panel);border:1px solid var(--accent);border-radius:var(--radius);padding:18px 20px;color:var(--text,#fff);margin:0 0 22px;line-height:1.55}
+.pin-stats{display:flex;gap:18px;text-align:center}
+.pin-stats span{display:flex;flex-direction:column;font-size:20px}
+.pin-stats small{color:var(--muted);font-size:11.5px;font-weight:600}
+@media(max-width:560px){.pin-row{flex-direction:column;align-items:flex-start}.pin-stats{gap:14px}}

@@ -4,5 +4,114 @@
   "qualifyingSales": 0,
   "qualifyingGoal": 3,
   "goalDeadline": "2027-04-30",
-  "pins": []
+  "pins": [
+    {
+      "pin": "Pin 1",
+      "product": "Vtopmart Stackable Drawers",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 2",
+      "product": "Candle Warmer Lamp",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 3",
+      "product": "AIUHI Teak Utensil Set",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 4",
+      "product": "Bigacogo Chunky Knit Throw",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 5",
+      "product": "Vtopmart 2-Tier Pull-Out Organizer",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 6",
+      "product": "Famous Dino Under Sink Mat",
+      "status": "live",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 7",
+      "product": "YouCopia SpiceLiner",
+      "status": "scheduled 2027-01-01",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 8",
+      "product": "Umite Chef Teak Utensils",
+      "status": "scheduled 2027-01-02",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 9",
+      "product": "TigQiang Candle Warmer Amber",
+      "status": "scheduled 2027-01-03",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 10",
+      "product": "WORLD WIN RGB Floor Lamp",
+      "status": "scheduled 2027-01-04",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 11",
+      "product": "MOSADE Artificial Olive Tree",
+      "status": "scheduled 2027-01-05",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    },
+    {
+      "pin": "Pin 12",
+      "product": "NUPTIO Hurricane Candle Holder Gold",
+      "status": "scheduled 2027-01-06",
+      "views": null,
+      "clicks": null,
+      "amazonClicks": null,
+      "sales": 0
+    }
+  ]
 }
